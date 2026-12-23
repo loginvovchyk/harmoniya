@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="author" content="Loginvovchyk"><meta name="version" content="1.9.1 від 23 грудня 2026"><meta name="copyright" content="© 2026 Loginvovchyk"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="uk"><head><meta charset="utf-8"><meta name="author" content="Loginvovchyk"><meta name="version" content="1.9.2 від 23 грудня 2026"><meta name="copyright" content="© 2026 Loginvovchyk"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Підручник гармонії</title>
 <meta name="claude:search" content="Інтерактивний підручник музичної гармонії українською: 68 уроків: гармонія, строга поліфонія, інструментознавство, додекафонія, аналіз творів, сонатна форма, фуга, сольфеджіо, диктанти, історія музики, вокал, диригування хором та оркестром з нотними прикладами, які звучать, тестами, слуховим тренажером, конструктором акордових послідовностей і словником. Унизу сторінки піаніно, що показує кожен акорд. Червоне сукно, чорний лак, нотний стан. Music theory and harmony course, ear training, chord progression builder.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -61,15 +61,15 @@ main{min-height:70vh}section[hidden]{display:none}
 .hero{--hole:var(--felt)}#keysig{--hole:var(--bg)}.hero h1{font-size:clamp(36px,6vw,52px)}.hero p{margin:12px 0 0;max-width:56ch}
 .hero button{background:#fff;color:#5d0d18;border-color:#fff}.hero .ex{border:0;background:none;padding:0;margin:8px 0 0}.hero .ex .row{margin-top:4px}
 .hero .T,.hero .S,.hero .D{color:#fff;fill:#fff}
-@media(min-width:980px){.hg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}}
+@media(min-width:980px){.hg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:start}.hero{padding-top:28px}.hero h1{font-size:42px}}#heroex{margin-top:-16px}
 #list{list-style:none;margin:0;padding:clamp(20px,3vw,36px) 0 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
-#parts{margin-top:18px}#apk{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:20px;padding:8px 20px;border-radius:6px;background:#fff;color:#5d0d18;font-weight:600;text-decoration:none}#apk:hover{background:#f7e6e8}#apk[hidden]{display:none}#apk:focus-visible{outline-color:#fff}.hero .ver{font-size:15px;margin-top:16px}#parts button{background:none;color:#fff;border-color:#ffffff80}#parts button:hover{background:#ffffff1f}
+#parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}@media(min-width:900px){#parts{grid-template-columns:repeat(5,minmax(0,1fr))}}.get{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}#apk{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 20px;border-radius:6px;background:#fff;color:#5d0d18;font-weight:600;text-decoration:none}#apk:hover{background:#f7e6e8}#apk[hidden]{display:none}#apk:focus-visible{outline-color:#fff}.hero .ver{font-size:15px;margin:0}#parts button{min-width:0;min-height:46px;padding:4px 6px;font-size:clamp(14px,3.9vw,15px);line-height:1.2;text-align:center;white-space:normal;background:none;color:#fff;border-color:#ffffff80}#parts button:hover{background:#ffffff1f}
 #list .h{grid-column:1/-1;padding-top:12px}#list .h+li~.h{padding-top:44px}#list .h h2{font-size:32px}
 #list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;height:100%}
 #list b{font:700 22px/1.2 "Old Standard TT",Georgia,serif}#list a:hover b{color:var(--D)}#list span{color:var(--mut);font-size:15px;line-height:1.45}#list i{font-style:normal;font-size:14px;color:var(--mut)}#list i.ok{color:var(--ok);font-weight:600}
 </style>
 <main>
-<section id="uroky"><div class="hero"><div class="w hg"><div><h1>Підручник гармонії</h1><p>Шістдесят вісім уроків: теорія, композиція, аналіз, сольфеджіо, музикознавство, вокал, хорове й симфонічне диригування. Кожен приклад можна почути, побачити на нотному стані та на клавішах унизу.</p><a id="apk" href="https://github.com/loginvovchyk/harmoniya/releases/latest" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9L10 13.5 14.5 9M3 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Завантажити для Android</a><div class="row" id="parts"></div><p class="ver">Версія 1.9.1 від 23 грудня 2026</p></div><div id="heroex"></div></div></div>
+<section id="uroky"><div class="hero"><div class="w hg"><div><h1>Підручник гармонії</h1><p>Шістдесят вісім уроків: теорія, композиція, аналіз, сольфеджіо, музикознавство, вокал, хорове й симфонічне диригування. Кожен приклад можна почути, побачити на нотному стані та на клавішах унизу.</p><div class="get"><a id="apk" href="https://github.com/loginvovchyk/harmoniya/releases/latest" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9L10 13.5 14.5 9M3 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Завантажити для Android</a><p class="ver">Версія 1.9.2 від 23 грудня 2026</p></div></div><div id="heroex"></div></div><div class="w"><div id="parts" role="group" aria-label="Розділи уроків"></div></div></div>
 <div class="w"><ol id="list"></ol></div></section>
 
 <style>
@@ -116,7 +116,7 @@ table{border-collapse:collapse;margin:0 0 1.2em;font-size:16px}td,th{text-align:
 #dict{margin:0;columns:2 340px;column-gap:48px}#dict div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}#dict dt{font:700 20px "Old Standard TT",serif}#dict dd{margin:2px 0 0;font-size:16px}
 </style>
 <section id="slovnyk" hidden><div class="w pad"><h2>Словник</h2><input id="find" type="search" placeholder="Знайти термін" aria-label="Знайти термін"><dl id="dict"></dl></div></section>
-<p class="w" style="color:var(--mut);padding-block:12px 28px;max-width:1120px">© 2026 Loginvovchyk. «Підручник гармонії», версія 1.9.1 від 23 грудня 2026. Усі права захищено.<br><span style="font-size:14px">Записи інструментів: tonejs-instruments, упорядник Nicholaus P. Brosowsky (<a href="https://creativecommons.org/licenses/by/3.0/" style="color:inherit">CC BY 3.0</a>, обрізано й вирівняно за гучністю); MuseScore General, S. Christian Collins, Frank Wen та ін. (MIT); VSCO 2 Community Edition (CC0). Шрифти Golos Text та Old Standard TT (OFL).</span></p>
+<p class="w" style="color:var(--mut);padding-block:12px 28px;max-width:1120px">© 2026 Loginvovchyk. «Підручник гармонії», версія 1.9.2 від 23 грудня 2026. Усі права захищено.<br><span style="font-size:14px">Записи інструментів: tonejs-instruments, упорядник Nicholaus P. Brosowsky (<a href="https://creativecommons.org/licenses/by/3.0/" style="color:inherit">CC BY 3.0</a>, обрізано й вирівняно за гучністю); MuseScore General, S. Christian Collins, Frank Wen та ін. (MIT); VSCO 2 Community Edition (CC0). Шрифти Golos Text та Old Standard TT (OFL).</span></p>
 </main>
 
 <style>
@@ -1176,7 +1176,7 @@ document.addEventListener('click',e=>{const x=e.target.closest('.ex');if(!x||!x.
 /* ── Уроки ── */
 const done=store.get('done',{});
 const GR={0:'Гармонія',12:'Строга поліфонія',17:'Інструментознавство',22:'Композиторські техніки',28:'Аналіз і музичні форми',37:'Сольфеджіо',43:'Музикознавство',49:'Вокал',54:'Хорове диригування',59:'Симфонічне диригування'};
-$('#parts').innerHTML=Object.entries(GR).map(([i,t])=>`<button data-g="${i}">${t}</button>`).join('');$('#parts').onclick=e=>{const b=e.target.closest('button');if(b)$('#g'+b.dataset.g).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('#parts').innerHTML=Object.entries(GR).sort((a,b)=>a[1].localeCompare(b[1],'uk')).map(([i,t])=>`<button data-g="${i}">${t}</button>`).join('');$('#parts').onclick=e=>{const b=e.target.closest('button');if(b)$('#g'+b.dataset.g).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const ID=i=>'urok-'+(i+1);
 function home(){const ORD=LESSONS.map((_,i)=>i);ORD.splice(22,0,...ORD.splice(65));$('#list').innerHTML=ORD.map(i=>[LESSONS[i],i]).map(([l,i])=>`${GR[i]?`<li class="h" id="g${i}"><h2>${GR[i]}</h2></li>`:''}<li><a href="#${ID(i)}"><b>${i+1}. ${l.t}</b><i class="${done[i]===l.q.length?'ok':''}">${done[i]==null?'':`тест ${done[i]}/${l.q.length}`}</i><span>${l.d}</span></a></li>`).join('')}
 $('#heroex').innerHTML=exHtml({k:"C",v:"1 6 4 2:7/1 K 5:7 1"});

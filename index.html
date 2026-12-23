@@ -24,8 +24,8 @@
 </style>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#1b1412;--mut:#6a5c57;--line:#ddd3cd;--soft:#f7efeb;--felt:#8f1626;
---T:#1b5cb3;--S:#0b766f;--D:#b81f33;--hole:var(--soft);--ok:#14713b}
-@media(prefers-color-scheme:dark){:root{--bg:#161110;--ink:#f3ebe4;--mut:#b5a59d;--line:#43342f;--soft:#231a18;--felt:#6d101d;--T:#7db4ff;--S:#58cfc4;--D:#ff8791;--ok:#6fd698}}
+--T:#1b5cb3;--S:#0b766f;--D:#b81f33;--hole:var(--soft);--hl:#f0c9ce;--ok:#14713b}
+@media(prefers-color-scheme:dark){:root{--bg:#161110;--ink:#f3ebe4;--mut:#b5a59d;--line:#43342f;--soft:#231a18;--felt:#6d101d;--T:#7db4ff;--S:#58cfc4;--D:#ff8791;--hl:#5a2a31;--ok:#6fd698}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding:72px 0 170px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
@@ -77,7 +77,7 @@ main{min-height:70vh}section[hidden]{display:none}
 .ex{background:var(--soft);border-radius:8px;padding:14px 16px;margin:20px 0}.ex h4{margin:0 0 4px;font:600 16px/1.4 "Golos Text",sans-serif}.ex p{font-size:15px;color:var(--mut);margin:6px 0 10px}
 #urok .rg button{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:0 12px;align-items:baseline;width:100%;background:none;border:0;border-radius:4px;padding:8px 0;text-align:left}.rg b{font-weight:600}.rg span{font-size:14px;font-weight:400;color:var(--mut)}.rg u{grid-column:1/-1;position:relative;height:14px;display:block;margin-top:4px;background:var(--bg);text-decoration:none}.rg em{position:absolute;inset-block:0;background:var(--felt);border-radius:2px}.rg s{position:absolute;inset-block:0;border-left:1px solid var(--line)}.rg button:hover em{background:var(--T)}.rg .ax{position:relative;height:20px;margin-top:8px}.rg .ax i{position:absolute;font:13px "Golos Text",sans-serif;color:var(--mut);transform:translateX(-50%)}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:10px 0}.pcs button{padding:4px}
-#urok .mx{margin:16px 0 0;font-size:14px}#urok .mx td,#urok .mx th{vertical-align:middle;padding:0;border:1px solid var(--line);text-align:center;min-width:34px;height:34px}#urok .mx button{min-height:34px;width:100%;padding:0 4px;border:0;background:none;font-size:13px;color:var(--D)}#urok .mx .z{background:var(--felt);color:#fff}
+#urok .mx{margin:16px 0 0;font-size:14px}#urok .mx td,#urok .mx th{vertical-align:middle;padding:0;border:1px solid var(--line);text-align:center;min-width:34px;height:34px}#urok .mx button{min-height:34px;width:100%;padding:0 4px;border:0;background:none;font-size:13px;color:var(--D)}#urok .mx .hl{background:var(--hl)}#urok .mx .z{background:var(--felt);color:#fff}#urok .mx .z.hl{outline:2px solid var(--ink);outline-offset:-2px}#rowbox .go[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 .fm h5{margin:12px 0 4px;font:600 14px/1.3 "Golos Text",sans-serif;color:var(--mut)}.fr{display:flex;flex-wrap:wrap;gap:3px}.fr button{flex:1 1 66px;min-height:58px;padding:6px 4px;border:0;border-radius:3px;color:#fff;line-height:1.2;overflow-wrap:anywhere}.fr b{display:block;font-weight:600}.fr small{font-size:13px}.fr .fT{background:#1b5cb3}.fr .fS{background:#0b6d66}.fr .fD{background:#a81c2f}.fr button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px;z-index:1}.fb{margin:14px 0 4px}.fb p{color:var(--ink)!important}.fb:empty{margin:6px}
 svg.st{display:block;color:inherit}svg.st .c{cursor:pointer}svg.st .c:hover .bgc{fill:currentColor;opacity:.07}svg.st .on .bgc{fill:currentColor;opacity:.16}
 svg .T{fill:var(--T)}svg .S{fill:var(--S)}svg .D{fill:var(--D)}
@@ -999,19 +999,22 @@ function rangeHtml(e){const L=21,H=109,w=x=>(x-L)/(H-L)*100;return`<div class="e
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;const[x,y,t]=b.dataset.rg.split(','),a=+x,z=+y,mid=Math.round((a+z)/2);
  play([a,mid,z].map(m=>({n:[fm(m,{tm:t})],p:1.4,name:`${$('b',b).textContent}: ${NM[m%12]}${(m/12|0)-1}`})))});
 /* Конструктор ряду */
-const BERG=[7,10,2,6,9,0,4,8,11,1,3,5];let ROW=store.get('row',BERG),part=null;
+const BERG=[7,10,2,6,9,0,4,8,11,1,3,5];let ROW=store.get('row',BERG),part=null,FORM=['P',0];
+const FN4={P:'первісна форма',I:'інверсія: інтервали в протилежний бік',R:'ракохід: від кінця до початку',RI:'ракохід інверсії'};
 const rowSeq=(f,k)=>{const P0=ROW[0];let r=ROW.map(p=>(p-P0+12)%12);if(f.includes('I'))r=r.map(x=>(12-x)%12);r=r.map(x=>(x+P0+k)%12);return f.startsWith('R')?r.reverse():r};
 const lineOf=r=>{let q=64;return r.map(p=>{let m=60+p;while(m-q>6)m-=12;while(q-m>6)m+=12;if(m<57)m+=12;if(m>81)m-=12;q=m;return m})};
-function rowHtml(){const s=part||ROW,full=s.length==12;let h=`<h4>${part?(full?'Ваш ряд':`Свій ряд: вибрано ${s.length} з 12`):'Ряд P0'}</h4>`;
+function rowHtml(){const[ff,fk]=FORM,s=part||rowSeq(ff,fk),back=!part&&ff[0]=='R';let h=`<h4 aria-live="polite">${part?`Свій ряд: вибрано ${s.length} з 12`:`${ff}${fk} — ${FN4[ff]}`}</h4>`;
  if(part)h+=`<div class="pcs">${NM.map((n,i)=>`<button data-pc="${i}" ${s.includes(i)?'disabled':''}>${n}</button>`).join('')}</div>`;
- if(s.length)h+=`<div class="scroll">${staff(lineOf(s).map((m,i)=>({n:[fm(m)],lab:''+(i+1)})),{g:1})}</div>`;
- h+=`<div class="row">${part?`<button data-rw="undo" ${s.length?'':'disabled'}>Стерти останній</button><button data-rw="cancel">Скасувати</button>`:['P','I','R','RI'].map(f=>`<button class="go" data-form="${f},0">${f}0</button>`).join('')+'<button data-rw="own">Скласти свій</button><button data-rw="rnd">Випадковий</button><button data-rw="berg">Ряд Берга</button>'}</div>`;
+ if(s.length)h+=`<div class="scroll">${staff(lineOf(s).map((m,i)=>({n:[fm(m)],lab:''+(back?12-i:i+1)})),{g:1})}</div>${part?'':'<p>Цифри — порядкові номери звуків первісного ряду.</p>'}`;
+ h+=`<div class="row">${part?`<button data-rw="undo" ${s.length?'':'disabled'}>Стерти останній</button><button data-rw="cancel">Скасувати</button>`:['P','I','R','RI'].map(f=>`<button class="go" data-form="${f},0" aria-pressed="${f==ff&&!fk}">${f}0</button>`).join('')+'<button data-rw="own">Скласти свій</button><button data-rw="rnd">Випадковий</button><button data-rw="berg">Ряд Берга</button>'}</div>`;
  if(!part){const I=rowSeq('I',0),off=I.map(x=>(x-ROW[0]+12)%12),po=ROW.map(x=>(x-ROW[0]+12)%12);
-  h+=`<div class="scroll"><table class="mx"><tr><th></th>${po.map(k=>`<th><button data-form="I,${k}">I${k}</button></th>`).join('')}<th></th></tr>${off.map(k=>`<tr><th><button data-form="P,${k}">P${k}</button></th>${rowSeq('P',k).map(p=>`<td class="${p==ROW[0]?'z':''}">${NM[p]}</td>`).join('')}<th><button data-form="R,${k}">R${k}</button></th></tr>`).join('')}<tr><th></th>${po.map(k=>`<th><button data-form="RI,${k}">RI${k}</button></th>`).join('')}<th></th></tr></table></div>`}
+  h+=`<div class="scroll"><table class="mx"><tr><th></th>${po.map(k=>`<th><button data-form="I,${k}">I${k}</button></th>`).join('')}<th></th></tr>${off.map(k=>`<tr><th><button data-form="P,${k}">P${k}</button></th>${rowSeq('P',k).map((p,j)=>`<td class="${p==ROW[0]?'z':''}${(ff=='P'||ff=='R'?k==fk:po[j]==fk)?' hl':''}">${NM[p]}</td>`).join('')}<th><button data-form="R,${k}">R${k}</button></th></tr>`).join('')}<tr><th></th>${po.map(k=>`<th><button data-form="RI,${k}">RI${k}</button></th>`).join('')}<th></th></tr></table></div>`}
  return h}
-const setRow=r=>{ROW=r;part=null;store.set('row',r)};
+const setRow=r=>{ROW=r;part=null;FORM=['P',0];store.set('row',r)};
 document.addEventListener('click',e=>{const W=e.target.closest('#rowbox');if(!W)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.form){const[f,k]=d.form.split(',');play(lineOf(rowSeq(f,+k)).map(m=>({n:[fm(m)],p:.6,name:`${f}${k}: ${NM[m%12]}`})));return}
+ if(d.form){const[f,k]=d.form.split(',');FORM=[f,+k];const sx=$('.mx',W)?.parentNode.scrollLeft||0;W.innerHTML=rowHtml();$('.mx',W).parentNode.scrollLeft=sx;$(`[data-form="${d.form}"]`,W)?.focus({preventScroll:true});
+  const h=$('h4',W),r=h.getBoundingClientRect();if(r.top<60||r.top>innerHeight-420)W.scrollIntoView({block:'start'});
+  play(lineOf(rowSeq(f,+k)).map(m=>({n:[fm(m)],p:.6,name:`${f}${k}: ${NM[m%12]}`})),{on(i){$$('.on',W).forEach(q=>q.classList.remove('on'));const g=$(`.c[data-i="${i}"]`,W);if(!g)return;g.classList.add('on');const w=g.closest('.scroll'),a=g.getBoundingClientRect(),z=w.getBoundingClientRect();if(a.right>z.right||a.left<z.left)w.scrollLeft+=a.left-z.left-60}});return}
  if(d.pc){part.push(+d.pc);audio();tone(60+ +d.pc,AC.currentTime+.01,.5);if(part.length==12)setRow(part)}
  else if(d.rw=='own')part=[];else if(d.rw=='undo')part.pop();else if(d.rw=='cancel')part=null;else if(d.rw=='rnd')setRow(shuf(NM.map((_,i)=>i)));else if(d.rw=='berg')setRow(BERG.slice());
  W.innerHTML=rowHtml()});
